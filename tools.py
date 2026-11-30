@@ -76,10 +76,10 @@ class ElmCourtTools:
         )
 
     def check_request(self, number):
-        """Check what staff decided about one entry time request.
+        """Check what staff decided about an entry time request the tenant filed earlier.
 
         Args:
-            number: The request number, like 3.
+            number: The request number, a plain number like 3. Not a work order ID.
         """
         try:
             request = database.find_request(self.db_file, int(number))
@@ -154,9 +154,4 @@ class ElmCourtTools:
                 return True
         return False
 
-    def check_request(self, number):
-        """Check what staff decided about an entry time request the tenant filed earlier.
 
-        Args:
-            number: The request number, a plain number like 3. Not a work order ID.
-        """
