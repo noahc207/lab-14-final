@@ -113,3 +113,27 @@ def reject_request(db_file, number):
 
 def all_work_orders(db_file):
     return query_all(db_file, "SELECT * FROM work_orders")
+
+
+def status_report(db_file):
+    """Return how many work orders have each status."""
+    sql = (
+        "SELECT status, COUNT(*) AS work_orders "
+        "FROM work_orders GROUP BY status ORDER BY status"
+    )
+    return query_all(db_file, sql)
+
+
+def set_entry_time(db_file, work_order_id, new_time):
+    """Set the entry time on one work order."""
+    change(
+        db_file,
+        "UPDATE work_orders SET entry_time = ? WHERE work_order_id = ?",
+        (new_time, work_order_id),
+    )
+
+
+def work_order_ids(db_file):
+    """Return the work order IDs for the dropdown."""
+    sql = "SELECT work_order_id FROM work_orders ORDER BY work_order_id"
+    return query_all(db_file, sql)

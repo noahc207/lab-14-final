@@ -24,7 +24,7 @@ class SupportChatbot:
         return reply
 
     def choose_reply(self, user_message):
-        """Pass payment questions to a person. Send everything else to the model."""
+        """Pass safety emergencies to a person. Send everything else to the model"""
         if self.needs_human(user_message.lower()):
             return "I can't help with that here. I'm passing you to a human agent."
         return self.model_reply()

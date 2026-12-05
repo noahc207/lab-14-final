@@ -1,4 +1,4 @@
-# Capstone Proposal: <business name>
+# Capstone Proposal: Elm Court Apartments
 Author: Noah Chavez
 
 ## The business                 

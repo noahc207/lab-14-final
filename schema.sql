@@ -24,3 +24,4 @@ INSERT OR IGNORE INTO units VALUES ('4A', 'Omar Haddad', 'South');
 
 INSERT OR IGNORE INTO work_orders VALUES ('W700', '2B', 'leaking faucet', 'scheduled', 'Tuesday 9:00 am');
 INSERT OR IGNORE INTO work_orders VALUES ('W701', '4A', 'broken blinds', 'reported', 'not set');
+

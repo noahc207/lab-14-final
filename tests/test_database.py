@@ -53,3 +53,26 @@ def test_reject_changes_nothing_and_cannot_be_approved_later(tmp_path):
     assert database.find_work_order(db_file, "W701")["entry_time"] == "not set"
     assert database.approve_request(db_file, 1) == "Request 1 is already rejected."
     assert database.find_work_order(db_file, "W701")["entry_time"] == "not set"
+
+
+def test_status_report_counts_work_orders(tmp_path):
+    db_file = make_db(tmp_path)
+    report = database.status_report(db_file)
+    assert report == [
+        {"status": "reported", "work_orders": 1},
+        {"status": "scheduled", "work_orders": 1},
+    ]
+
+
+def test_set_entry_time(tmp_path):
+    db_file = make_db(tmp_path)
+    database.set_entry_time(db_file, "W701", "Friday 1:00 pm")
+    assert database.find_work_order(db_file, "W701")["entry_time"] == "Friday 1:00 pm"
+
+
+def test_set_entry_time_leaves_other_rows_alone(tmp_path):
+    db_file = make_db(tmp_path)
+    database.set_entry_time(db_file, "W701", "Friday 1:00 pm")
+    other = database.find_work_order(db_file, "W700")
+    assert other["entry_time"] == "Tuesday 9:00 am"
+    assert other["status"] == "scheduled"
