@@ -63,7 +63,7 @@ class ElmCourtTools:
 
         Args:
             work_order_id: The work order ID, like W701.
-            new_time: The new entry time, like Thursday 10:00 am.
+            new_time: The new entry time exactly as the customer typed it.   
         """
         work_order_id = work_order_id.upper()
         if database.find_work_order(self.db_file, work_order_id) is None:

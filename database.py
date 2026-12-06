@@ -137,3 +137,14 @@ def work_order_ids(db_file):
     """Return the work order IDs for the dropdown."""
     sql = "SELECT work_order_id FROM work_orders ORDER BY work_order_id"
     return query_all(db_file, sql)
+
+
+def reset_database(db_file):
+    """Delete all three tables, then build them again from schema.sql."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS work_orders")
+    conn.execute("DROP TABLE IF EXISTS units")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)
