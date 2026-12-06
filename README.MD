@@ -4,7 +4,7 @@ https://www.youtube.com/watch?v=iqA7y3z0TpQ
 
 ## What it does
 
-A maintenance-office chat for Elm Court tenants, with a Staff tab for approvals. Tenants can look up a work order, list the open repairs for their unit, ask for a new entry time, and check what happened to a request. Staff approve or reject entry time requests, see all work orders and a report by status, and can set an entry time directly.
+A maintenance-office chat for Elm Court tenants, with a Staff tab for approvals. Tenants can look up a work order, list the open repairs for their unit, ask for a new entry time, and check what happened to a request. Staff approve or reject entry time requests, see all work orders and a report by status and can set an entry time directly.
 
 ## How to run it
 
